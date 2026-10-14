@@ -95,11 +95,6 @@
   
   (me/leader-keys
   	"f" '(:ignore t :wk "Files")
-  	"f p" '((lambda () (interactive) (find-file "~/.config/emacs/init.el")) :wk "Emacs Config")
-  	"f P" '((lambda () (interactive) (find-file "~/.config/emacs/")) :wk "Notes")
-  	"f n" '((lambda () (interactive) (find-file "~/Dokumenty/notatki/")) :wk "Notes")
-  	"f N" '((lambda () (interactive) (dired "~/Dokumenty/notatki/")) :wk "Notes")
-  	"f r" '(counsel-recentf :wk "Recent files")
   	"f u" '(sudo-edit :wk "Sudo edit file")
   	"f U" '(sudo-edit-find-file :wk "Sudo find file"))
   
@@ -175,18 +170,8 @@
   
   (general-nmap
   	:keymaps 'markdown-mode-map
-  	">>" 'markdown-promote
-  	"<<" 'markdown-demote
-  	"] d" 'markdown-next-link
-  	"[ d" 'markdown-previous-link
-  	"] h" 'markdown-move-down
-  	"[ h" 'markdown-move-up
-  	"m l" 'markdown-insert-link
-  	"m i" 'markdown-insert-image
-  	"m p" 'markdown-preview
-  	"m c" 'markdown-toggle-markup-hiding
-  	"m h" 'markdown-toggle-url-hiding
-  	"m i" 'markdown-toggle-inline-images)
+  	"m h" 'markdown-ts-toggle-hide-markup
+  	"m i" 'markdown-ts-toggle-inline-images)
   
   (general-nmap
   	:keymaps 'dired-mode-map

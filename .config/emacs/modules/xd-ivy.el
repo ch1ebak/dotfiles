@@ -9,7 +9,12 @@
 	"," '(counsel-ibuffer :wk "Buffers")
 	"<" '(kill-buffer :wk "Kill Buffers")
 	"?" '(counsel-rg :wk "Grep")
-	"/" '(swiper :wk "Search line"))
+	"/" '(swiper :wk "Search line")
+  "f p" '((lambda () (interactive) (find-file "~/.config/emacs/init.el")) :wk "Emacs Config")
+  "f P" '((lambda () (interactive) (find-file "~/.config/emacs/")) :wk "Notes")
+  "f n" '((lambda () (interactive) (find-file "~/Dokumenty/notatki/")) :wk "Notes")
+  "f N" '((lambda () (interactive) (dired "~/Dokumenty/notatki/")) :wk "Notes")
+  "f r" '(counsel-recentf :wk "Recent files"))
 
 (use-package nerd-icons-completion
 	:config

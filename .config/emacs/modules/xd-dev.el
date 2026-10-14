@@ -1,0 +1,99 @@
+;; -*- lexical-binding: t; -*-
+
+
+(use-package ghostel
+	:ensure t)
+
+(use-package evil-ghostel
+	:after (ghostel evil)
+	:hook (ghostel-mode . evil-ghostel-mode))
+
+(use-package lua-mode
+  :mode "\\.lua\\'")
+
+(use-package magit)
+
+(use-package nix-mode
+  :mode "\\.nix\\'"
+  :config
+  (setq nix-indent-function 'nix-indent-line))
+
+(use-package sh-script
+  :ensure nil
+  :mode (("\\.sh\\'" . sh-mode)
+         ("\\.bashrc\\'" . sh-mode))
+  :config
+  (setq sh-basic-offset 2
+        sh-indentation 2))
+
+(use-package eglot
+	:ensure nil
+	:custom
+	(eglot-events-buffer-size 0)
+	(eglot-autoshutdown t)
+	(eglot-report-progress nil)
+  :hook ((sh-mode . eglot-ensure)
+         (nix-mode . eglot-ensure)
+         (lua-mode . eglot-ensure)
+         (web-mode . eglot-ensure))
+  :config
+	(add-to-list 'eglot-server-programs '(markdown-mode . ("harper-ls" "--stdio")))
+  (add-to-list 'eglot-server-programs '((sh-mode) . ("bash-language-server" "start")))
+  (add-to-list 'eglot-server-programs '(lua-mode . ("lua-language-server")))
+
+  (setq eglot-autoshutdown t
+        eglot-confirm-server-initiated-edits nil)
+
+  (defun my/eglot-format-on-save ()
+    "Format buffer with eglot before saving."
+    (when (and (bound-and-true-p eglot--managed-mode)
+               (member major-mode '(sh-mode lua-mode nix-mode web-mode)))
+      (eglot-format-buffer)))
+
+  (add-hook 'before-save-hook #'my/eglot-format-on-save))
+
+(setq-default eglot-workspace-configuration
+							'(:harper-ls (:userDictPath ""
+														:fileDictPath ""
+														:linters (:SpellCheck t
+																			:SpelledNumbers :json-false
+																			:AnA t
+																			:SentenceCapitalization t
+																			:UnclosedQuotes t
+																			:WrongQuotes :json-false
+																			:LongSentences t
+																			:RepeatedWords t
+																			:Spaces t
+																			:Matcher t
+																			:CorrectNumberSuffix t)
+														:codeActions (:ForceStable :json-false)
+														:markdown (:IgnoreLinkTitle :json-false)
+														:diagnosticSeverity "hint"
+														:isolateEnglish :json-false
+														:dialect "American"
+														:maxFileLength 120000)))
+
+(use-package treesit
+	:ensure nil
+  :commands (treesit-install-language-grammar nf/treesit-install-all-languages)
+  :init
+  (setq treesit-language-source-alist
+   '((bash . ("https://github.com/tree-sitter/tree-sitter-bash"))
+     (css . ("https://github.com/tree-sitter/tree-sitter-css"))
+     (html . ("https://github.com/tree-sitter/tree-sitter-html"))
+     (json . ("https://github.com/tree-sitter/tree-sitter-json"))
+     (lua . ("https://github.com/Azganoth/tree-sitter-lua"))
+     (nix . ("https://github.com/nix-community/tree-sitter-nix"))
+     (python . ("https://github.com/tree-sitter/tree-sitter-python"))
+     (toml . ("https://github.com/tree-sitter/tree-sitter-toml"))))
+  :config
+  (defun nf/treesit-install-all-languages ()
+    "Install all languages specified by `treesit-language-source-alist'."
+    (interactive)
+    (let ((languages (mapcar 'car treesit-language-source-alist)))
+      (dolist (lang languages)
+	      (treesit-install-language-grammar lang)
+	      (message "`%s' parser was installed." lang)
+	      (sit-for 0.75)))))
+
+(provide 'xd-dev)

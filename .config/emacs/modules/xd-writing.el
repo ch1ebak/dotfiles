@@ -1,27 +1,6 @@
 ;; -*- lexical-binding: t; -*-
 
 
-(setq-default eglot-workspace-configuration
-							'(:harper-ls (:userDictPath ""
-														:fileDictPath ""
-														:linters (:SpellCheck t
-																			:SpelledNumbers :json-false
-																			:AnA t
-																			:SentenceCapitalization t
-																			:UnclosedQuotes t
-																			:WrongQuotes :json-false
-																			:LongSentences t
-																			:RepeatedWords t
-																			:Spaces t
-																			:Matcher t
-																			:CorrectNumberSuffix t)
-														:codeActions (:ForceStable :json-false)
-														:markdown (:IgnoreLinkTitle :json-false)
-														:diagnosticSeverity "hint"
-														:isolateEnglish :json-false
-														:dialect "American"
-														:maxFileLength 120000)))
-
 (use-package flyspell
 	:ensure nil
 	:config
@@ -33,21 +12,17 @@
 	(ispell-set-spellchecker-params)
 	(ispell-hunspell-add-multi-dic "pl_PL,en_US"))
 
+(use-package markdown-ts-mode
+	:ensure nil
+  :mode ("\\.md\\'" . markdown-ts-mode)
+  :defer 't
+  :config
+  (add-to-list 'treesit-language-source-alist '(markdown "https://github.com/tree-sitter-grammars/tree-sitter-markdown" "split_parser" "tree-sitter-markdown/src"))
+  (add-to-list 'treesit-language-source-alist '(markdown-inline "https://github.com/tree-sitter-grammars/tree-sitter-markdown" "split_parser" "tree-sitter-markdown-inline/src")))
 
-(use-package markdown-mode
-	:commands gfm-mode markdown-mode
-	:mode
-	("README\\.md\\'" . gfm-mode)
-	("\\.md\\'" . markdown-mode)
-	("\\.markdown\\'" . markdown-mode)
-	:init
-	(setq markdown-unordered-list-item-prefix "  -"
-				markdown-hide-urls t
-				markdown-list-indent-width 2
-				markdown-enable-highlighting-syntax t
-				markdown-max-image-size '( 600 . 600)
-				markdown-command (concat "pandoc" " --from=markdown --to=html")))
-
+(use-package markdown-ts-appear
+  :ensure t
+  :hook (markdown-ts-mode . markdown-ts-appear-mode))
 
 (use-package org
 	:ensure nil

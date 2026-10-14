@@ -3,13 +3,13 @@
 
 (me/leader-keys
 	"SPC" '(execute-extended-command :wk "M-x")
-	"RET" '(consult-bookmark :wk "Bookmarks")
-	"." '(consult-find :wk "Find File")
+	"RET" '(consult-buffer :wk "Bookmarks")
+	"." '(consult-fd :wk "FD")
 	">" '(dired-jump :wk "Dired")
-	"," '(consult-buffer :wk "Buffers")
-	"<" '(kill-buffer :wk "Kill Buffers")
+	"/" '(consult-line :wk "Search line")
 	"?" '(consult-ripgrep :wk "Grep")
-	"/" '(consult-line :wk "Search line"))
+  "f p" '((lambda () (interactive) (find-file "~/.config/emacs/init.el")) :wk "Emacs Config")
+  "f r" '(consult-recent-file :wk "Recent files"))
 
 (use-package nerd-icons-completion
   :after marginalia

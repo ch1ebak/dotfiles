@@ -4,4 +4,4 @@ configuration {
   kb-accept-entry: "Return";
 }
 
-@theme "~/.config/rofi/themes/modus"
+@theme "~/.config/rofi/themes/catppuccin"

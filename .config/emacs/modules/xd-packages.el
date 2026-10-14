@@ -1,5 +1,14 @@
 ;; -*- lexical-binding: t; -*-
 
+(use-package buffer-guardian
+  :custom
+  (buffer-guardian-inhibit-saving-remote-files t)
+  (buffer-guardian-inhibit-saving-nonexistent-files t)
+  (buffer-guardian-save-on-same-buffer-window-change nil)
+  (buffer-guardian-verbose nil)
+  (buffer-guardian-override-save-some-buffers nil)
+  :init
+  (buffer-guardian-mode 1))
 
 (use-package dired
 	:ensure nil

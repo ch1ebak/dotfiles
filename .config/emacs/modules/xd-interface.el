@@ -15,7 +15,7 @@
 				doom-themes-enable-italic t)
 	(doom-themes-org-config))
 
-(load-theme 'modus-vivendi :no-confirm)
+(load-theme 'catppuccin :no-confirm)
 
 ;; Transparency (On NixOS, it only works with the "emacs-gtk" package.)
 (add-to-list 'default-frame-alist '(alpha-background . 80))

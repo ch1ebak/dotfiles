@@ -74,7 +74,7 @@ alias fd="fd -Hia --color always"
 alias rg="rg -i --unrestricted --follow --pretty"
 
 ### remove
-# alias tr="trash -vi"
+alias tr="trash -vi"
 
 ### system
 alias bt="btop"
@@ -85,14 +85,9 @@ alias xbl="brightnessctl --device=intel_backlight set "
 
 ## Apps
 alias cal="cal -3 -m --color=auto"
-alias dunres="killall -e .dunst-wrapped & sleep 1; dunstify "hello!" &"
 alias em="emacs -nw"
-alias lg="lazygit"
-alias n="nvim"
-alias n.="nvim ."
 alias yt-dlp="yt-dlp -f bestvideo[height=1080][ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best"
 alias y="yazi"
-alias devsh="cd ~/.config/nix/devenv; devenv shell --from path:/home/karna/.config/nix/devenv/"
 
 ## Git
 alias gc="git clone"
