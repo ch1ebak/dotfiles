@@ -1,5 +1,18 @@
 ;; -*- lexical-binding: t; -*-
 
+  
+(me/leader-keys
+	"p" '(:ignore t :wk "Packages")
+	"p t" '(ghostel :wk "[Terminal] Ghostel")
+	"m" '(:ignore t :wk "Magit")
+	"m m" '(magit-status :wk "[Magit] Status")
+  "m d" '(magit-diff :wk "[Magit] Diff")
+  "m l" '(magit-log-current :wk "[Magit] Log")
+  "m b" '(magit-blame :wk "[Magit] Blame")
+	"e" '(:ignore t :wk "[Eglot]")
+	"e h" '(eglot :wk "[Eglot] Launch")
+	"e l" '(eglot-shutdown :wk "[Eglot] Shutdown")
+	"e w" '(eglot-code-actions :wk "[Eglot] Code Actions"))
 
 (use-package ghostel
 	:ensure t)
@@ -32,25 +45,12 @@
 	(eglot-events-buffer-size 0)
 	(eglot-autoshutdown t)
 	(eglot-report-progress nil)
-  :hook ((sh-mode . eglot-ensure)
-         (nix-mode . eglot-ensure)
-         (lua-mode . eglot-ensure)
-         (web-mode . eglot-ensure))
+  (eglot-confirm-server-initiated-edits nil)
   :config
 	(add-to-list 'eglot-server-programs '(markdown-mode . ("harper-ls" "--stdio")))
+	(add-to-list 'eglot-server-programs '(markdown-ts-mode . ("harper-ls" "--stdio")))
   (add-to-list 'eglot-server-programs '((sh-mode) . ("bash-language-server" "start")))
-  (add-to-list 'eglot-server-programs '(lua-mode . ("lua-language-server")))
-
-  (setq eglot-autoshutdown t
-        eglot-confirm-server-initiated-edits nil)
-
-  (defun my/eglot-format-on-save ()
-    "Format buffer with eglot before saving."
-    (when (and (bound-and-true-p eglot--managed-mode)
-               (member major-mode '(sh-mode lua-mode nix-mode web-mode)))
-      (eglot-format-buffer)))
-
-  (add-hook 'before-save-hook #'my/eglot-format-on-save))
+  (add-to-list 'eglot-server-programs '(lua-mode . ("lua-language-server"))))
 
 (setq-default eglot-workspace-configuration
 							'(:harper-ls (:userDictPath ""
@@ -73,27 +73,40 @@
 														:dialect "American"
 														:maxFileLength 120000)))
 
-(use-package treesit
-	:ensure nil
-  :commands (treesit-install-language-grammar nf/treesit-install-all-languages)
-  :init
-  (setq treesit-language-source-alist
-   '((bash . ("https://github.com/tree-sitter/tree-sitter-bash"))
-     (css . ("https://github.com/tree-sitter/tree-sitter-css"))
-     (html . ("https://github.com/tree-sitter/tree-sitter-html"))
-     (json . ("https://github.com/tree-sitter/tree-sitter-json"))
-     (lua . ("https://github.com/Azganoth/tree-sitter-lua"))
-     (nix . ("https://github.com/nix-community/tree-sitter-nix"))
-     (python . ("https://github.com/tree-sitter/tree-sitter-python"))
-     (toml . ("https://github.com/tree-sitter/tree-sitter-toml"))))
+
+(use-package flycheck)
+
+(use-package flycheck-eglot
+  :after (flycheck eglot))
+
+(use-package treesit-auto
+  :custom
+  (treesit-auto-install 'prompt)
   :config
-  (defun nf/treesit-install-all-languages ()
-    "Install all languages specified by `treesit-language-source-alist'."
-    (interactive)
-    (let ((languages (mapcar 'car treesit-language-source-alist)))
-      (dolist (lang languages)
-	      (treesit-install-language-grammar lang)
-	      (message "`%s' parser was installed." lang)
-	      (sit-for 0.75)))))
+  (treesit-auto-add-to-auto-mode-alist 'all)
+  (global-treesit-auto-mode))
+
+;; (use-package treesit
+;; 	:ensure nil
+;;   :commands (treesit-install-language-grammar nf/treesit-install-all-languages)
+;;   :init
+;;   (setq treesit-language-source-alist
+;;    '((bash . ("https://github.com/tree-sitter/tree-sitter-bash"))
+;;      (css . ("https://github.com/tree-sitter/tree-sitter-css"))
+;;      (html . ("https://github.com/tree-sitter/tree-sitter-html"))
+;;      (json . ("https://github.com/tree-sitter/tree-sitter-json"))
+;;      (lua . ("https://github.com/Azganoth/tree-sitter-lua"))
+;;      (nix . ("https://github.com/nix-community/tree-sitter-nix"))
+;;      (python . ("https://github.com/tree-sitter/tree-sitter-python"))
+;;      (toml . ("https://github.com/tree-sitter/tree-sitter-toml"))))
+;;   :config
+;;   (defun nf/treesit-install-all-languages ()
+;;     "Install all languages specified by `treesit-language-source-alist'."
+;;     (interactive)
+;;     (let ((languages (mapcar 'car treesit-language-source-alist)))
+;;       (dolist (lang languages)
+;; 	      (treesit-install-language-grammar lang)
+;; 	      (message "`%s' parser was installed." lang)
+;; 	      (sit-for 0.75)))))
 
 (provide 'xd-dev)

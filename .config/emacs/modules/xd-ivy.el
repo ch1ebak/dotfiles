@@ -11,8 +11,8 @@
 	"?" '(counsel-rg :wk "Grep")
 	"/" '(swiper :wk "Search line")
   "f p" '((lambda () (interactive) (find-file "~/.config/emacs/init.el")) :wk "Emacs Config")
-  "f P" '((lambda () (interactive) (find-file "~/.config/emacs/")) :wk "Notes")
-  "f n" '((lambda () (interactive) (find-file "~/Dokumenty/notatki/")) :wk "Notes")
+  "f P" '((lambda () (interactive) (counsel-find-file "~/.config/emacs/")) :wk "Notes")
+  "f n" '((lambda () (interactive) (counsel-find-file "~/Dokumenty/notatki/")) :wk "Notes")
   "f N" '((lambda () (interactive) (dired "~/Dokumenty/notatki/")) :wk "Notes")
   "f r" '(counsel-recentf :wk "Recent files"))
 
@@ -75,5 +75,9 @@
 	(prescient-persist-mode 1)
 	(ivy-prescient-mode 1))
 
+;; (use-package ivy-posframe
+;; 	:config
+;; 	(setq ivy-posframe-display-functions-alist '((t . ivy-posframe-display)))
+;; 	(ivy-posframe-mode 1))
 
 (provide 'xd-ivy)

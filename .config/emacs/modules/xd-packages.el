@@ -1,5 +1,33 @@
 ;; -*- lexical-binding: t; -*-
 
+
+(me/leader-keys
+	"p" '(:ignore t :wk "Packages")
+	"p e" '(elfeed :wk "Elfeed")
+	"p w" '(eww :wk "EWW")
+  "t u" '(undo-tree-visualize :wk "Undo Tree"))
+
+(general-nmap
+	:keymaps 'dired-mode-map
+	"y d" 'dired-copy-dirname-as-kill
+	"y c" 'dired-copy-path-at-point
+	"a" 'find-file
+	"A" 'mkdir
+	"M" 'dired-unmark
+	"s" 'dired-sort-toggle-or-edit
+	"c" 'dired-clipboard-copy
+	"x" 'dired-clipboard-cut
+	"r" 'dired-do-rename
+	"p" 'dired-clipboard-paste
+	"h" 'dired-up-directory
+	"l" 'dired-open-file)
+
+(general-nmap
+	:keymaps 'elfeed-search-mode-map
+	"W" 'elfeed-search-browse-url
+	"A" 'elfeed-mark-all-as-read
+	"R" 'elfeed-update)
+
 (use-package buffer-guardian
   :custom
   (buffer-guardian-inhibit-saving-remote-files t)
@@ -107,6 +135,13 @@
 	(interactive)
 	(mapc 'kill-buffer (delq (current-buffer) (buffer-list))))
 
+(defun xd-writing-session ()
+	"Writing session"
+	(interactive)
+	(eglot-ensure)
+	(flycheck-mode)
+	(flycheck-eglot-mode)
+	(typopunct-mode))
 
 ;; https://www.reddit.com/r/emacs/comments/yzjmmf/comment/ix1y211
 (defvar my-min-max-window nil)
@@ -118,7 +153,6 @@
 		(visual-fill-column-mode)
 		(global-visual-line-mode)
 		(delete-other-windows)))
-
 
 (use-package popper
 	:init

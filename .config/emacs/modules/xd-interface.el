@@ -15,10 +15,10 @@
 				doom-themes-enable-italic t)
 	(doom-themes-org-config))
 
-(load-theme 'catppuccin :no-confirm)
+(load-theme 'doom-dracula :no-confirm)
 
 ;; Transparency (On NixOS, it only works with the "emacs-gtk" package.)
-(add-to-list 'default-frame-alist '(alpha-background . 80))
+(add-to-list 'default-frame-alist '(alpha-background . 85))
 
 (use-package doom-modeline
 	:init (doom-modeline-mode 1)
@@ -38,9 +38,18 @@
 				doom-modeline-modal-modern-icon nil
 				doom-modeline-continuous-word-count-modes '(markdown-mode gfm-mode org-mode)))
 
+;; (setq-default mode-line-format
+;;               '("  "
+;;                 "file: %f"
+;;                 "    "
+;;                 "status: "
+;;                 mode-line-modified
+;;                 "  "))
+
 (use-package hl-todo
 	:hook ((org-mode . hl-todo-mode)
 				 (markdown-mode . hl-todo-mode)
+				 (markdown-ts-mode . hl-todo-mode)
 				 (prog-mode . hl-todo-mode))
 	:config
 	(setq hl-todo-highlight-punctuation ":"

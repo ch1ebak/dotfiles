@@ -84,116 +84,24 @@
   	:global-prefix "M-SPC")
   
   (me/leader-keys
-  	"s" '(:ignore t :wk "Sessions")
-  	"s s" '(wg-create-workgroup :wk "Create new session from open frames")
-  	"s l" '(wg-open-workgroup :wk "Load session"))
-  
-  (me/leader-keys
   	"b" '(:ignore t :wk "Bookmarks")
   	"b m" '(bookmark-set :wk "Add to bookmarks")
   	"b s" '(bookmark-save :wk "Save bookmarks"))
   
   (me/leader-keys
-  	"f" '(:ignore t :wk "Files")
-  	"f u" '(sudo-edit :wk "Sudo edit file")
-  	"f U" '(sudo-edit-find-file :wk "Sudo find file"))
-  
-  (me/leader-keys
   	"h" '(:ignore t :wk "Emacs")
   	"h d" '(redraw-display :wk "Redraw display (some issues on wayland)")
   	"h l" '(package-upgrade-all :wk "Update packages")
-  	"h r" '((lambda () (interactive) (load-file "~/.dotfiles/.config/emacs/init.el")) :wk "Reload emacs config")
-  	"h R" '(TJ/emacs-restart-daemon :wk "Reload emacs config"))
-  
-  (me/leader-keys
-  	"p" '(:ignore t :wk "Packages")
-  	"p a" '(org-agenda :wk "Org Agenda")
-  	"p x" '(org-capture :wk "Org Capture")
-  	"p t" '(ghostel :wk "Terminal")
-  	"p e" '(elfeed :wk "Elfeed")
-  	"p m" '(magit-status :wk "Magit")
-  	"p w" '(eww :wk "EWW"))
+  	"h r" '(restart-emacs :wk "Restart Emacs")
+  	"h R" '(TJ/emacs-restart-daemon :wk "Restart Emacs Daemon"))
   
   (me/leader-keys
   	"t" '(:ignore t :wk "Toggles")
-  	"t d" '(magit-diff :wk "Diff")
-  	"t u" '(undo-tree-visualize :wk "Undo Tree")
   	"t l" '(toggle-truncate-lines :wk "Line wrapping")
   	"t x" '(executable-set-magic :wk "Set interpreter")
   	"t v" '(visual-fill-column-mode :wk "Visual fill column")
-  	"t r" '(rainbow-mode :wk "Rainbow mode"))
+  	"t r" '(rainbow-mode :wk "Rainbow mode")))
   
-  (me/leader-keys
-  	"e" '(:ignore t :wk "Eglot")
-  	"e h" '(eglot :wk "Launch Eglot")
-  	"e l" '(eglot-shutdown :wk "Shutdown Eglot")
-  	"e w" '(eglot-code-actions :wk "Eglot Code Actions"))
-  
-  (me/leader-keys
-  	"w" '(:ignore t :wk "Writing")
-  	"w c" '(org-timer-set-timer :wk "Timer")
-  	"w s" '(ispell :wk "iSpell")
-  	"w t" '(typopunct-mode :wk "Typopunct"))
-  
-  (general-nmap
-  	:keymaps 'org-mode-map
-  	"C-RET" 'org-meta-return
-  	"C-SPC" 'org-toggle-checkbox
-  	"C-k" 'tab-next
-  	"C-j" 'tab-previous
-  	">>" 'org-metaleft
-  	"<<" 'org-metaright
-  	"] d" 'org-next-link
-  	"[ d" 'org-previous-link
-  	"g j" 'org-next-visible-heading
-  	"g k" 'org-previous-visible-heading
-  	"m" '(:ignore t :wk "Org")
-  	"m a" 'org-insert-link
-  	"m A" 'link-hint-copy-link-at-point
-  	"m t" 'org-todo
-  	"m d" 'org-deadline
-  	"m s" 'org-schedule
-  	"m r" 'org-refile
-  	"m p" 'org-priority
-  	"m n" 'org-add-note
-  	"m l" 'org-cycle-list-bullet
-  	"m J" 'org-metadown
-  	"m K" 'org-metaup
-  	"t" '(:ignore t :wk "Tabela")
-  	"t s" 'org-table-sort-lines
-  	"t a" 'org-table-sum
-  	"t n" 'org-table-insert-column
-  	"t h" 'org-table-move-column-left
-  	"t l" 'org-table-move-column-right
-  	"t k" 'org-table-move-row-up
-  	"t j" 'org-table-move-row-down)
-  
-  (general-nmap
-  	:keymaps 'markdown-mode-map
-  	"m h" 'markdown-ts-toggle-hide-markup
-  	"m i" 'markdown-ts-toggle-inline-images)
-  
-  (general-nmap
-  	:keymaps 'dired-mode-map
-  	"y d" 'dired-copy-dirname-as-kill
-  	"y c" 'dired-copy-path-at-point
-  	"a" 'find-file
-  	"A" 'mkdir
-  	"M" 'dired-unmark
-  	"s" 'dired-sort-toggle-or-edit
-  	"c" 'dired-clipboard-copy
-  	"x" 'dired-clipboard-cut
-  	"r" 'dired-do-rename
-  	"p" 'dired-clipboard-paste
-  	"h" 'dired-up-directory
-  	"l" 'dired-open-file)
-  
-  (general-nmap
-  	:keymaps 'elfeed-search-mode-map
-  	"W" 'elfeed-search-browse-url
-  	"A" 'elfeed-mark-all-as-read
-  	"R" 'elfeed-update))
-
 (use-package which-key
 	:ensure nil
 	:init

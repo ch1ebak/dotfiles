@@ -1,11 +1,48 @@
 ;; -*- lexical-binding: t; -*-
 
 
+(me/leader-keys
+	"p" '(:ignore t :wk "Packages")
+	"p a" '(org-agenda :wk "Org Agenda")
+	"p x" '(org-capture :wk "Org Capture")
+	"s" '(:ignore t :wk "Sessions")
+	"s s" '(wg-create-workgroup :wk "Create new session from open frames")
+	"s l" '(wg-open-workgroup :wk "Load session")
+  "w" '(:ignore t :wk "Writing")
+  "w c" '(org-timer-set-timer :wk "Timer")
+  "w s" '(ispell :wk "iSpell")
+  "w t" '(typopunct-mode :wk "Typopunct"))
+
+(general-nmap
+	:keymaps 'org-mode-map
+	"C-RET" 'org-meta-return
+	"C-SPC" 'org-toggle-checkbox
+	"C-k" 'tab-next
+	"C-j" 'tab-previous
+	"m" '(:ignore t :wk "Org")
+	"m a" 'org-insert-link
+	"m A" 'link-hint-copy-link-at-point
+	"m t" 'org-todo
+	"m d" 'org-deadline
+	"m s" 'org-schedule
+	"m r" 'org-refile
+	"m p" 'org-priority
+	"m n" 'org-add-note
+	"m l" 'org-cycle-list-bullet
+	"m J" 'org-metadown
+	"m K" 'org-metaup)
+
+(general-nmap
+	:keymaps 'markdown-mode-map
+	"m h" 'markdown-ts-toggle-hide-markup
+	"m i" 'markdown-ts-toggle-inline-images)
+
+
 (use-package flyspell
 	:ensure nil
 	:config
 	(setq ispell-program-name "hunspell"
-				ispell-dictionary "pl_PL,en_US"
+				ispell-dictionary "en_US"
 				ispell-personal-dictionary "~/.config/emacs/files/hunspell_personal"
 				ispell-silently-savep t)
 	:custom

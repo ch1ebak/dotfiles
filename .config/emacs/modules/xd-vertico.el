@@ -3,9 +3,10 @@
 
 (me/leader-keys
 	"SPC" '(execute-extended-command :wk "M-x")
-	"RET" '(consult-buffer :wk "Bookmarks")
-	"." '(consult-fd :wk "FD")
+	"RET" '(consult-bookmark :wk "Bookmarks")
+	"." '(find-file :wk "Find Fine")
 	">" '(dired-jump :wk "Dired")
+	"," '(consult-buffer :wk "Buffers")
 	"/" '(consult-line :wk "Search line")
 	"?" '(consult-ripgrep :wk "Grep")
   "f p" '((lambda () (interactive) (find-file "~/.config/emacs/init.el")) :wk "Emacs Config")

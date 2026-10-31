@@ -2,7 +2,7 @@ font-family = JetBrainsMono NF
 font-size = 10.5
 font-synthetic-style = true
 
-theme = Catppuccin Mocha
+theme = Dracula
 
 background-opacity = 0.8
 background-blur = true
