@@ -18,7 +18,7 @@
 (load-theme 'doom-dracula :no-confirm)
 
 ;; Transparency (On NixOS, it only works with the "emacs-gtk" package.)
-(add-to-list 'default-frame-alist '(alpha-background . 85))
+(add-to-list 'default-frame-alist '(alpha-background . 80))
 
 (use-package doom-modeline
 	:init (doom-modeline-mode 1)
