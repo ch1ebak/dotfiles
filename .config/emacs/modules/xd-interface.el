@@ -2,6 +2,7 @@
 
 
 (add-to-list 'custom-theme-load-path "~/.config/emacs/lisp/everforest-theme/")
+(add-to-list 'custom-theme-load-path "~/.config/emacs/lisp/github-theme/")
 
 (use-package beacon
 	:init
@@ -20,31 +21,13 @@
 ;; Transparency (On NixOS, it only works with the "emacs-gtk" package.)
 (add-to-list 'default-frame-alist '(alpha-background . 80))
 
-(use-package doom-modeline
-	:init (doom-modeline-mode 1)
-	:config
-	(setq doom-modeline-height 25
-				doom-modeline-bar-width 5
-				doom-modeline-major-mode-icon nil
-				doom-modeline-window-width-limit 85
-				doom-modeline-spc-face-overrides nil
-				doom-modeline-buffer-file-name-style 'truncate-all
-				doom-modeline-buffer-state-icon nil
-				doom-modeline-buffer-modification-icon nil
-				doom-modeline-highlight-modified-buffer-name t
-				doom-modeline-minor-modes nil
-				doom-modeline-enable-word-count t
-				doom-modeline-buffer-encoding nil
-				doom-modeline-modal-modern-icon nil
-				doom-modeline-continuous-word-count-modes '(markdown-mode gfm-mode org-mode)))
-
-;; (setq-default mode-line-format
-;;               '("  "
-;;                 "file: %f"
-;;                 "    "
-;;                 "status: "
-;;                 mode-line-modified
-;;                 "  "))
+(setq-default mode-line-format
+              '("  "
+                "file: %f"
+                "    "
+                "status: "
+                mode-line-modified
+                "  "))
 
 (use-package hl-todo
 	:hook ((org-mode . hl-todo-mode)
@@ -54,11 +37,11 @@
 	:config
 	(setq hl-todo-highlight-punctuation ":"
 				hl-todo-keyword-faces
-				'(("TODO" . (:foreground "#1a1b26" :background "#f7768e" :weight bold))
-					("WAIT" . (:foreground "#1a1b26" :background "#e0af68" :weight bold))
-					("FIXME" . (:foreground "#1a1b26" :background "#7aa2f7" :weight bold))
-					("CANCELED" . (:foreground "#1a1b26" :background "#73daca" :weight bold))
-					("DONE" . (:foreground "#1a1b26" :background "#9ece6a" :weight bold)))))
+				'(("TODO" . (:foreground "#b04b57" :weight bold))
+					("WAIT" . (:foreground "#e5c179" :weight bold))
+					("FIXME" . (:foreground "#7d8fa4" :weight bold))
+					("CANCELED" . (:foreground "#85a7a5" :weight bold))
+					("DONE" . (:foreground "#87b379" :weight bold)))))
 
 (use-package indent-guide
 	:hook
@@ -89,6 +72,7 @@
 	(tab-bar-new-button-show nil)
 	(tab-bar-tab-hints t)
 	(tab-bar-auto-width nil)
+	(tab-bar-show 2)
 	(tab-bar-separator "  ")
 	(tab-bar-format '(tab-bar-format-tabs-groups
 										tab-bar-separator))

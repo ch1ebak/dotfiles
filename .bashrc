@@ -51,7 +51,7 @@ fastfetch
 ## Nix
 alias nsp="nix-shell -p"
 alias nurse="sudo nixos-rebuild switch --flake ~/.nixos-btw#nixos-btw"
-alias ffs="flatpak update; sudo nix flake update --flake ~/.nixos-btw; sudo nixos-rebuild switch --flake ~/.nixos-btw#nixos-btw"
+alias ffs="sudo nix flake update --flake ~/.nixos-btw; sudo nixos-rebuild switch --flake ~/.nixos-btw#nixos-btw"
 
 ## Commands
 ### cd
@@ -79,8 +79,6 @@ alias rg="rg -i --unrestricted --follow --pretty"
 ### system
 alias bt="btop"
 alias df="df -hl --exclude-type=tmpfs --exclude-type=devtmpfs --exclude-type=efivarfs"
-alias reboot="sudo reboot"
-alias shutdown="sudo shutdown now"
 alias xbl="brightnessctl --device=intel_backlight set "
 
 ## Apps

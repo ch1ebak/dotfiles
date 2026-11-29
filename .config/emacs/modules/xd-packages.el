@@ -135,14 +135,6 @@
 	(interactive)
 	(mapc 'kill-buffer (delq (current-buffer) (buffer-list))))
 
-(defun xd-writing-session ()
-	"Writing session"
-	(interactive)
-	(eglot-ensure)
-	(flycheck-mode)
-	(flycheck-eglot-mode)
-	(typopunct-mode))
-
 ;; https://www.reddit.com/r/emacs/comments/yzjmmf/comment/ix1y211
 (defvar my-min-max-window nil)
 (defun my-min-max-window()

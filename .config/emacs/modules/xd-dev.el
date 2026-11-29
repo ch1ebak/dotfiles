@@ -49,7 +49,8 @@
   :config
 	(add-to-list 'eglot-server-programs '(markdown-mode . ("harper-ls" "--stdio")))
 	(add-to-list 'eglot-server-programs '(markdown-ts-mode . ("harper-ls" "--stdio")))
-  (add-to-list 'eglot-server-programs '((sh-mode) . ("bash-language-server" "start")))
+  (add-to-list 'eglot-server-programs '(sh-mode . ("bash-language-server" "start")))
+  (add-to-list 'eglot-server-programs '(nix-mode . ("nixd")))
   (add-to-list 'eglot-server-programs '(lua-mode . ("lua-language-server"))))
 
 (setq-default eglot-workspace-configuration
@@ -85,28 +86,5 @@
   :config
   (treesit-auto-add-to-auto-mode-alist 'all)
   (global-treesit-auto-mode))
-
-;; (use-package treesit
-;; 	:ensure nil
-;;   :commands (treesit-install-language-grammar nf/treesit-install-all-languages)
-;;   :init
-;;   (setq treesit-language-source-alist
-;;    '((bash . ("https://github.com/tree-sitter/tree-sitter-bash"))
-;;      (css . ("https://github.com/tree-sitter/tree-sitter-css"))
-;;      (html . ("https://github.com/tree-sitter/tree-sitter-html"))
-;;      (json . ("https://github.com/tree-sitter/tree-sitter-json"))
-;;      (lua . ("https://github.com/Azganoth/tree-sitter-lua"))
-;;      (nix . ("https://github.com/nix-community/tree-sitter-nix"))
-;;      (python . ("https://github.com/tree-sitter/tree-sitter-python"))
-;;      (toml . ("https://github.com/tree-sitter/tree-sitter-toml"))))
-;;   :config
-;;   (defun nf/treesit-install-all-languages ()
-;;     "Install all languages specified by `treesit-language-source-alist'."
-;;     (interactive)
-;;     (let ((languages (mapcar 'car treesit-language-source-alist)))
-;;       (dolist (lang languages)
-;; 	      (treesit-install-language-grammar lang)
-;; 	      (message "`%s' parser was installed." lang)
-;; 	      (sit-for 0.75)))))
 
 (provide 'xd-dev)

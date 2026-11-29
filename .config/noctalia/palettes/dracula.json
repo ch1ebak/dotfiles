@@ -10,11 +10,11 @@
     "mOnError": "#282a36",
     "mSurface": "#282a36",
     "mOnSurface": "#bfbfbf",
-    "mSurfaceVariant": "#44475A",
+    "mSurfaceVariant": "#3D3F4A",
     "mOnSurfaceVariant": "#bfbfbf",
-    "mOutline": "#6272A4",
+    "mOutline": "#4D4D4D",
     "mShadow": "#282a36",
-    "mHover": "#44475A",
+    "mHover": "#3D3F4A",
     "mOnHover": "#bfbfbf",
     "terminal": {
       "background": "#282a36",
@@ -34,7 +34,7 @@
         "white": "#bfbfbf"
       },
       "bright": {
-        "black": "#363942",
+        "black": "#282a36",
         "red": "#FF6E67",
         "green": "#5AF78E",
         "yellow": "#F4F99D",

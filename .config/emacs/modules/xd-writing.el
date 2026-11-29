@@ -54,6 +54,9 @@
   :mode ("\\.md\\'" . markdown-ts-mode)
   :defer 't
   :config
+	;; (setq markdown-ts-image-max-width "600")
+	(setq markdown-ts-display-remote-inline-images t)
+	(setq markdown-ts-display-inline-images t)
   (add-to-list 'treesit-language-source-alist '(markdown "https://github.com/tree-sitter-grammars/tree-sitter-markdown" "split_parser" "tree-sitter-markdown/src"))
   (add-to-list 'treesit-language-source-alist '(markdown-inline "https://github.com/tree-sitter-grammars/tree-sitter-markdown" "split_parser" "tree-sitter-markdown-inline/src")))
 
@@ -70,15 +73,14 @@
 	(setq org-log-done 'time)
 	(setq org-log-into-drawer t)
 	(setq org-hide-emphasis-markers t)
+	(setq org-deadline-warning-days 5)
 	(customize-set-variable 'org-blank-before-new-entry
 													'((heading . nil)
 													(plain-list-item . nil)))
 	(setq org-agenda-start-with-log-mode t)
 	(setq org-agenda-files
-		'("~/Dokumenty/notatki/02-agenda/Taski.org"
-			"~/Dokumenty/notatki/02-agenda/Powtarzalne.org"
-			"~/Dokumenty/notatki/02-agenda/Daty.org"
-			"~/Dokumenty/notatki/02-agenda/Wydarzenia.org"))
+		'("~/Dokumenty/notatki/agenda-taski.org"
+			"~/Dokumenty/notatki/agenda-daty.org"))
 	(setq org-agenda-span 10
 			org-agenda-start-on-weekday nil
 			org-agenda-start-day "-2d")
@@ -96,10 +98,10 @@
 															" ┄┄┄┄┄ " "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄"))
 	(add-hook 'org-mode-hook 'org-indent-mode)
 	(setq org-capture-templates
-			'(("t" "Todo" entry (file+headline "~/Dokumenty/notatki/02-agenda/Taski.org" "Inbox")
-					"** TODO %?\n  %i\n ")))
+			'(("t" "Todo" entry (file+headline "~/Dokumenty/notatki/agenda-taski.org" "ZADANIA")
+					"* TODO %?\n  %i\n ")))
 	(setq org-refile-targets
-	'(("Archiwum.org" :maxlevel . 1)))
+	'(("agenda-archiwum.org" :maxlevel . 1)))
 	(advice-add 'org-refile :after 'org-save-all-org-buffers)
 	(setq org-todo-keywords
 	'((sequence "TODO(t)" "WAIT(w)" "FIXME(f)" "|" "CANCELED(c)" "DONE(d)"))))
@@ -112,6 +114,9 @@
 	:config
 	(setq org-habit-graph-column 60))
 
+(set-face-attribute 'org-level-1 nil
+										:background "#b04b57"
+                    :foreground "#1a1b26")
 
 (use-package typopunct
 	:load-path "~/.config/emacs/lisp/typopunct"
