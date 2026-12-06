@@ -1,0 +1,56 @@
+{
+  "dark": {
+    "palette": {
+      "AlternateBase": "#282828",
+      "Base": "#282828",
+      "BrightText": "#cc241d",
+      "BrightText-disabled": "#cc241d",
+      "Button": "#282828",
+      "ButtonText": "#ebdbb2",
+      "ButtonText-disabled": "#282828",
+      "Highlight": "#98971a",
+      "HighlightedText": "#282828",
+      "HighlightedText-disabled": "#282828",
+      "Link": "#458588",
+      "LinkVisited": "#b16286",
+      "PlaceholderText": "#282828",
+      "PlaceholderText-disabled": "#282828",
+      "Text": "#ebdbb2",
+      "Text-disabled": "#282828",
+      "ToolTipBase": "#282828",
+      "ToolTipText": "#ebdbb2",
+      "ToolTipText-disabled": "#ebdbb2",
+      "Window": "#282828",
+      "WindowText": "#ebdbb2",
+      "WindowText-disabled": "#ebdbb2"
+    },
+    "use_custom": true
+  },
+  "light": {
+    "palette": {
+      "AlternateBase": "#f5f5f5",
+      "Base": "#ffffff",
+      "BrightText": "#cc241d",
+      "BrightText-disabled": "#cc241d",
+      "Button": "#f0f0f0",
+      "ButtonText": "#000000",
+      "ButtonText-disabled": "#787878",
+      "Highlight": "#308cc6",
+      "HighlightedText": "#ffffff",
+      "HighlightedText-disabled": "#787878",
+      "Link": "#0000ff",
+      "LinkVisited": "#ff00ff",
+      "PlaceholderText": "#787878",
+      "PlaceholderText-disabled": "#787878",
+      "Text": "#000000",
+      "Text-disabled": "#787878",
+      "ToolTipBase": "#ffffdc",
+      "ToolTipText": "#000000",
+      "ToolTipText-disabled": "#000000",
+      "Window": "#f0f0f0",
+      "WindowText": "#000000",
+      "WindowText-disabled": "#000000"
+    },
+    "use_custom": false
+  }
+}

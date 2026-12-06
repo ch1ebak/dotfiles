@@ -114,10 +114,6 @@
 	:config
 	(setq org-habit-graph-column 60))
 
-(set-face-attribute 'org-level-1 nil
-										:background "#b04b57"
-                    :foreground "#1a1b26")
-
 (use-package typopunct
 	:load-path "~/.config/emacs/lisp/typopunct"
 	:custom

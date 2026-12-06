@@ -7,7 +7,7 @@
 
 # OPTIONS
 ## Exports
-export TERM="wezterm"
+export TERM="ghostty"
 export EDITOR="emacs"
 export FZF_DEFAULT_COMMAND='find . \! \( -type d -path ./.git -prune \) \! -type d \! -name '\''*.tags'\'' -printf '\''%P\n'\'
 export PATH="~/Projekty/scripts:~/.local/bin:$PATH"
@@ -85,6 +85,7 @@ alias xbl="brightnessctl --device=intel_backlight set "
 alias cal="cal -3 -m --color=auto"
 alias em="emacs -nw"
 alias yt-dlp="yt-dlp -f bestvideo[height=1080][ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best"
+alias spf="superfile"
 alias y="yazi"
 
 ## Git

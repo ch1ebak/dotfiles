@@ -19,7 +19,7 @@
 (load-theme 'doom-dracula :no-confirm)
 
 ;; Transparency (On NixOS, it only works with the "emacs-gtk" package.)
-(add-to-list 'default-frame-alist '(alpha-background . 80))
+;; (add-to-list 'default-frame-alist '(alpha-background . 80))
 
 (setq-default mode-line-format
               '("  "
@@ -37,11 +37,11 @@
 	:config
 	(setq hl-todo-highlight-punctuation ":"
 				hl-todo-keyword-faces
-				'(("TODO" . (:foreground "#b04b57" :weight bold))
-					("WAIT" . (:foreground "#e5c179" :weight bold))
-					("FIXME" . (:foreground "#7d8fa4" :weight bold))
-					("CANCELED" . (:foreground "#85a7a5" :weight bold))
-					("DONE" . (:foreground "#87b379" :weight bold)))))
+				'(("TODO" . (:foreground "#1a1b26" :background "#f7768e" :weight bold))
+					("WAIT" . (:foreground "#1a1b26" :background "#e0af68" :weight bold))
+					("FIXME" . (:foreground "#1a1b26" :background "#7aa2f7" :weight bold))
+					("CANCELED" . (:foreground "#1a1b26" :background "#bb9af7" :weight bold))
+					("DONE" . (:foreground "#1a1b26" :background "#9ece6a" :weight bold)))))
 
 (use-package indent-guide
 	:hook

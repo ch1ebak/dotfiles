@@ -4,7 +4,7 @@ font-synthetic-style = true
 
 theme = Dracula
 
-background-opacity = 0.8
+background-opacity = 1
 background-blur = true
 gtk-titlebar = false
 
