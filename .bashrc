@@ -61,39 +61,22 @@ alias cd..="cd ../.."
 alias cd...="cd ../../.."
 alias cd....="cd ../../../.."
 
-### directories
+### other
+alias bt="btop"
+alias cal="cal -3 -m --color=auto"
+alias cp="cp -i"
+alias df="df -hl --exclude-type=tmpfs --exclude-type=devtmpfs --exclude-type=efivarfs"
+alias em="emacs -nw"
+alias fd="fd -Hia --color always"
+alias gc="git clone"
 alias ls="ls -AGFhlv --color=always --group-directories-first"
 alias mkd="mkdir -pv"
-
-### files
-alias cp="cp -i"
 alias mv="mv -i"
-
-### find
-alias fd="fd -Hia --color always"
 alias rg="rg -i --unrestricted --follow --pretty"
-
-### remove
-# alias tr="trash -vi"
-
-### system
-alias bt="btop"
-alias df="df -hl --exclude-type=tmpfs --exclude-type=devtmpfs --exclude-type=efivarfs"
-alias xbl="brightnessctl --device=intel_backlight set "
-
-## Apps
-alias cal="cal -3 -m --color=auto"
-alias em="emacs -nw"
-alias yt-dlp="yt-dlp -f bestvideo[height=1080][ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best"
-alias spf="superfile"
-alias y="yazi"
-
-## Git
-alias gc="git clone"
-
-## Stow
 alias stow="stow ."
 alias stowa="stow . --adopt"
+alias xbl="brightnessctl --device=intel_backlight set "
+alias yt-dlp="yt-dlp -f bestvideo[height=1080][ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best"
 
 
 # FZF

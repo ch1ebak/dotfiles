@@ -92,8 +92,10 @@
   	"h" '(:ignore t :wk "Emacs")
   	"h d" '(redraw-display :wk "Redraw display (some issues on wayland)")
   	"h l" '(package-upgrade-all :wk "Update packages")
-  	"h r" '(restart-emacs :wk "Restart Emacs")
-  	"h R" '(TJ/emacs-restart-daemon :wk "Restart Emacs Daemon"))
+    "h r" '((lambda () (interactive)
+                (load-file (expand-file-name "init.el" user-emacs-directory)))
+              :wk "Reload emacs config")
+  	"h R" '(restart-emacs :wk "Restart Emacs"))
   
   (me/leader-keys
   	"t" '(:ignore t :wk "Toggles")

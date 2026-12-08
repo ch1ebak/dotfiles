@@ -91,3 +91,4 @@ keymap.set("n", "<C-o>", function()
 		vim.cmd("wincmd _")
 	end
 end)
+	

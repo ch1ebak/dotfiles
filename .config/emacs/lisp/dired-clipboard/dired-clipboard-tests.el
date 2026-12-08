@@ -100,24 +100,44 @@
                            (list :operation 'cut :files (list file))))))
       (delete-file file))))
 
-(ert-deftest dired-clipboard-backend-content-preserves-internal-cut ()
-  "Native backend files still use cut when the kill ring matches them."
-  (let* ((file (make-temp-file "dired-clipboard-test"))
-         (text (copy-sequence file))
+(ert-deftest dired-clipboard-paste-prefers-native-copy-to-stale-cut ()
+  (let* ((directory (make-temp-file "dired-clipboard-test" t))
+         (source (expand-file-name "source" directory))
+         (target (expand-file-name "target" directory))
+         (kill-ring (list (propertize source 'dired-clipboard-operation 'cut)))
          (kill-ring-yank-pointer nil)
+         (interprogram-paste-function nil)
          (dired-clipboard-file-clipboard-backends '(backend))
          (dired-clipboard-file-clipboard-backend-alist
-          (list (list 'backend :paste (lambda () (list file))))))
+          (list (list 'backend :paste-content
+                      (lambda () (list :operation 'copy :files (list source))))))
+         (buffer nil))
     (unwind-protect
         (progn
-          (add-text-properties
-           0 (length text)
-           '(dired-clipboard-operation cut)
-           text)
-          (let ((kill-ring (list text)))
-            (should (equal (dired-clipboard--content-from-clipboard)
-                           (list :operation 'cut :files (list file))))))
-      (delete-file file))))
+          (write-region "clipboard test" nil source)
+          (make-directory target)
+          (setq buffer (dired-noselect target))
+          (with-current-buffer buffer
+            (dired-clipboard-paste))
+          (should (file-exists-p source))
+          (should (file-exists-p (expand-file-name "source" target))))
+      (when buffer
+        (kill-buffer buffer))
+      (delete-directory directory t))))
+
+(ert-deftest dired-clipboard-macos-paste-decodes-file-uris ()
+  (let ((system-type 'darwin)
+        (dired-clipboard-use-native-file-clipboard t))
+    (cl-letf (((symbol-function 'executable-find)
+               (lambda (_program) "/usr/bin/osascript"))
+              ((symbol-function 'dired-clipboard--call-osascript)
+               (lambda (_script)
+                 (concat "operation:cut\n"
+                         "file:///tmp/first%0Aline%0D\n"
+                         "file:///tmp/second%20%23%25\n"))))
+      (should (equal (dired-clipboard--macos-content-from-clipboard)
+                     '(:operation cut
+                       :files ("/tmp/first\nline\r" "/tmp/second #%")))))))
 
 (ert-deftest dired-clipboard-windows-drop-effect-round-trips-cut ()
   "Windows Preferred DropEffect maps move to cut."

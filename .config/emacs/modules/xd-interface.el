@@ -21,13 +21,23 @@
 ;; Transparency (On NixOS, it only works with the "emacs-gtk" package.)
 ;; (add-to-list 'default-frame-alist '(alpha-background . 80))
 
-(setq-default mode-line-format
-              '("  "
-                "file: %f"
-                "    "
-                "status: "
-                mode-line-modified
-                "  "))
+(use-package doom-modeline
+	:init (doom-modeline-mode 1)
+	:config
+	(setq doom-modeline-height 25
+				doom-modeline-bar-width 5
+				doom-modeline-major-mode-icon nil
+				doom-modeline-window-width-limit 85
+				doom-modeline-spc-face-overrides nil
+				doom-modeline-buffer-file-name-style 'truncate-all
+				doom-modeline-buffer-state-icon nil
+				doom-modeline-buffer-modification-icon nil
+				doom-modeline-highlight-modified-buffer-name t
+				doom-modeline-minor-modes nil
+				doom-modeline-enable-word-count t
+				doom-modeline-buffer-encoding nil
+				doom-modeline-modal-modern-icon nil
+				doom-modeline-continuous-word-count-modes '(markdown-mode gfm-mode org-mode)))
 
 (use-package hl-todo
 	:hook ((org-mode . hl-todo-mode)
@@ -72,7 +82,6 @@
 	(tab-bar-new-button-show nil)
 	(tab-bar-tab-hints t)
 	(tab-bar-auto-width nil)
-	(tab-bar-show 2)
 	(tab-bar-separator "  ")
 	(tab-bar-format '(tab-bar-format-tabs-groups
 										tab-bar-separator))

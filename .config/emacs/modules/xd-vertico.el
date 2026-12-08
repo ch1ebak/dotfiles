@@ -62,5 +62,12 @@
   (setq xref-show-xrefs-function #'consult-xref
         xref-show-definitions-function #'consult-xref))
 
+(use-package corfu
+  :init
+  (setq tab-always-indent 'complete)
+  :config
+  (setq corfu-auto t)
+  (global-corfu-mode 1))
+
 
 (provide 'xd-vertico)

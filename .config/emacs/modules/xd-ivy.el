@@ -75,9 +75,13 @@
 	(prescient-persist-mode 1)
 	(ivy-prescient-mode 1))
 
-;; (use-package ivy-posframe
-;; 	:config
-;; 	(setq ivy-posframe-display-functions-alist '((t . ivy-posframe-display)))
-;; 	(ivy-posframe-mode 1))
+(use-package company
+  :custom
+  (company-begin-commands '(self-insert-command))
+  (company-idle-delay .1)
+  (company-minimum-prefix-length 2)
+  (company-show-numbers t)
+  (company-tooltip-align-annotations 't)
+  (global-company-mode t))
 
 (provide 'xd-ivy)

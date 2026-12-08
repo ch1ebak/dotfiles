@@ -1,4 +1,4 @@
-;; -*- lexical-binding: t; -*-
+; -*- lexical-binding: t; -*-
 
 
 (me/leader-keys
@@ -11,14 +11,9 @@
 	:keymaps 'dired-mode-map
 	"y d" 'dired-copy-dirname-as-kill
 	"y c" 'dired-copy-path-at-point
-	"a" 'find-file
-	"A" 'mkdir
-	"M" 'dired-unmark
-	"s" 'dired-sort-toggle-or-edit
-	"c" 'dired-clipboard-copy
-	"x" 'dired-clipboard-cut
-	"r" 'dired-do-rename
-	"p" 'dired-clipboard-paste
+	"a a" 'find-file
+	"a A" 'mkdir
+	"p i" 'image-dired
 	"h" 'dired-up-directory
 	"l" 'dired-open-file)
 
@@ -77,12 +72,7 @@
 																("mp3" . "mpv")
 																("pdf" . "zen-browser"))))
 
-
-(use-package drag-stuff
-  :init
-  (drag-stuff-global-mode 1)
-  (drag-stuff-define-keys))
-
+(use-package image-dired)
 
 (use-package elfeed
 	:config
@@ -104,7 +94,6 @@
 	:config
 	(setq rmh-elfeed-org-files (list "~/.config/emacs/files/elfeed/elfeed.org"))
 	(elfeed-org))
-
 
 (use-package eww
 	:ensure nil
@@ -128,7 +117,6 @@
 		(switch-to-buffer (generate-new-buffer "eww"))
 		(eww-mode)
 		(eww url)))
-
 
 (defun kill-other-buffers ()
 	"Kill all other buffers."
@@ -158,7 +146,6 @@
 	(popper-mode +1)
 	(popper-echo-mode +1))                ; For echo area hints
 
-
 ;; https://timothyjohnsonsci.com/writing/2025-12-30-emacs-daemon-restart/
 (defun TJ/emacs-restart-daemon ()
   "Restart the Emacs daemon cleanly."
@@ -169,9 +156,7 @@
      (format "%s --daemon &" cmd))
     (kill-emacs)))
 
-
 (use-package sudo-edit)
-
 
 (use-package undo-tree
 	:defer t
@@ -186,7 +171,6 @@
 	:config
 	(setq undo-tree-history-directory-alist '(("." . "~/.config/emacs/tmp/undo"))))
 
-
 (use-package wdired
 	:ensure nil
 	:commands (wdired-change-to-wdired-mode)
@@ -194,15 +178,12 @@
 	(setq wdired-allow-to-change-permissions t)
 	(setq wdired-create-parent-directories t))
 
-
 (use-package workgroups2
 	:config
 	(setq wg-session-file "~/.config/emacs/files/emacs_workgroups")
 	:init
 	(workgroups-mode 1))
 
-
 (use-package zoxide)
-
 
 (provide 'xd-packages)

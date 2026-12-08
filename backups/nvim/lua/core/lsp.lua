@@ -83,10 +83,8 @@ vim.lsp.config["harper-ls"] = {
 
 vim.lsp.enable({
 	"bashls",
-	"ccls",
 	"harper-ls",
 	"jqls",
 	"lua_ls",
 	"nixd",
-	"tailwindcss",
 })

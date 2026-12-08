@@ -9,8 +9,6 @@ return {
 		},
 		formatters_by_ft = {
 			bash = { "beautysh", "shellcheck", stop_after_first = true },
-			c = { "astyle" },
-			css = { "rustywind" },
 			json = { "jq" },
 			lua = { "stylua" },
 			nix = { "nixfmt" },
