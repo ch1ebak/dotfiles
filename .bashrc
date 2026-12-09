@@ -10,7 +10,7 @@
 export TERM="ghostty"
 export EDITOR="emacs"
 export FZF_DEFAULT_COMMAND='find . \! \( -type d -path ./.git -prune \) \! -type d \! -name '\''*.tags'\'' -printf '\''%P\n'\'
-export PATH="~/Projekty/scripts:~/.local/bin:$PATH"
+export PATH="$HOME/Projekty/scripts:$HOME/.local/hin:$PATH"
 export MANPAGER='nvim +Man!'
 
 ## Options
@@ -76,8 +76,8 @@ alias rg="rg -i --unrestricted --follow --pretty"
 alias stow="stow ."
 alias stowa="stow . --adopt"
 alias xbl="brightnessctl --device=intel_backlight set "
+alias y="yazi"
 alias yt-dlp="yt-dlp -f bestvideo[height=1080][ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best"
-
 
 # FZF
 eval "$(fzf --bash)"

@@ -54,9 +54,9 @@
   (highlight-nonselected-windows nil)
   
   :config
-  (set-face-attribute 'default nil :font "JetBrainsMono Nerd Font" :height 105)
-  (set-face-attribute 'fixed-pitch nil :family "JetBrainsMono Nerd Font" :height 105)
-  (set-face-attribute 'variable-pitch nil :family "JetBrainsMono Nerd Font" :height 105)
+  (set-face-attribute 'default nil :font "JetBrainsMono NF" :height 105)
+  (set-face-attribute 'fixed-pitch nil :family "JetBrainsMono NF" :height 105)
+  (set-face-attribute 'variable-pitch nil :family "JetBrainsMono NF" :height 105)
   
   (setq backup-directory-alist `(("." . ,(expand-file-name "tmp/backups/" user-emacs-directory)))
   			auto-save-list-file-prefix (expand-file-name "tmp/auto-saves/sessions/" user-emacs-directory)
@@ -332,10 +332,15 @@
 	(prescient-persist-mode 1)
 	(ivy-prescient-mode 1))
 
+
+(use-package ivy-posframe
+	:config
+	(setq ivy-posframe-display-functions-alist '((t . ivy-posframe-display)))
+	(ivy-posframe-mode 1))
+
 (use-package company
   :custom
   (company-begin-commands '(self-insert-command))
-  (company-idle-delay .1)
   (company-minimum-prefix-length 2)
   (company-show-numbers t)
   (company-tooltip-align-annotations 't)
@@ -345,20 +350,26 @@
 	:config
 	(nerd-icons-completion-mode))
 
+;;; Theme:
+(add-to-list 'custom-theme-load-path "~/.config/emacs/lisp/everforest-theme/")
+
+(use-package catppuccin-theme)
+
+(use-package doom-themes
+	:config
+	(setq doom-themes-enable-bold t
+				doom-themes-enable-italic t)
+	(doom-themes-org-config))
+
+(load-theme 'doom-tokyo-night :no-confirm)
+
+;; Transparency (On NixOS, it only works with the "emacs-gtk" package.)
+(add-to-list 'default-frame-alist '(alpha-background . 80))
+
 ;;; Packages:
 (use-package beacon
 	:init
 	(beacon-mode 1))
-
-(use-package buffer-guardian
-  :custom
-  (buffer-guardian-inhibit-saving-remote-files t)
-  (buffer-guardian-inhibit-saving-nonexistent-files t)
-  (buffer-guardian-save-on-same-buffer-window-change nil)
-  (buffer-guardian-verbose nil)
-  (buffer-guardian-override-save-some-buffers nil)
-  :init
-  (buffer-guardian-mode 1))
 
 (use-package dired
 	:ensure nil
@@ -437,11 +448,9 @@
   (add-to-list 'eglot-server-programs '(sh-mode . ("bash-language-server" "start")))
 	:hook
 	(bash-ts-mode . eglot-ensure)
+	(json-ts-mode . eglot-ensure)
 	(lua-mode . eglot-ensure)
-	(markdown-mode . eglot-ensure)
-	(markdown-ts-mode . eglot-ensure)
 	(nix-mode . eglot-ensure)
-	(org-mode . eglot-ensure)
 	(sh-mode . eglot-ensure))
 
 (setq-default eglot-workspace-configuration
@@ -560,6 +569,7 @@
 	(mapc 'kill-buffer (delq (current-buffer) (buffer-list))))
 
 (use-package lua-mode
+	:ensure nil
   :mode "\\.lua\\'")
 
 (use-package magit)
@@ -569,15 +579,15 @@
   :mode ("\\.md\\'" . markdown-ts-mode)
   :defer 't
   :config
-	;; (setq markdown-ts-image-max-width "600")
-	(setq markdown-ts-display-remote-inline-images t)
-	(setq markdown-ts-display-inline-images t)
   (add-to-list 'treesit-language-source-alist '(markdown "https://github.com/tree-sitter-grammars/tree-sitter-markdown" "split_parser" "tree-sitter-markdown/src"))
   (add-to-list 'treesit-language-source-alist '(markdown-inline "https://github.com/tree-sitter-grammars/tree-sitter-markdown" "split_parser" "tree-sitter-markdown-inline/src")))
 
 (use-package markdown-ts-appear
   :ensure t
   :hook (markdown-ts-mode . markdown-ts-appear-mode))
+
+(use-package markdown-indent-mode
+  :hook ((markdown-mode markdown-ts-mode) . markdown-indent-mode))
 
 (defvar my-min-max-window nil)
 (defun my-min-max-window()
@@ -647,6 +657,10 @@
 	:config
 	(setq org-habit-graph-column 60))
 
+(use-package org-bullets
+	:config
+	(add-hook 'org-mode-hook (lambda () (org-bullets-mode 1))))
+
 (use-package org-tempo
 	:ensure nil)
 
@@ -687,6 +701,10 @@
 	(setq history-delete-duplicates t)
 	(setq savehist-save-minibuffer-history t)
 	(add-to-list 'savehist-additional-variables 'kill-ring))
+
+(use-package solaire-mode
+	:init
+	(solaire-mode 1))
 
 (use-package sh-script
   :ensure nil
@@ -741,21 +759,6 @@
 						(setq i (1+ i)))))))
 	(tab-bar-mode 1)
 	(tab-bar-history-mode 1))
-
-(add-to-list 'custom-theme-load-path "~/.config/emacs/lisp/everforest-theme/")
-
-(use-package catppuccin-theme)
-
-(use-package doom-themes
-	:config
-	(setq doom-themes-enable-bold t
-				doom-themes-enable-italic t)
-	(doom-themes-org-config))
-
-(load-theme 'doom-tokyo-night :no-confirm)
-
-;; Transparency (On NixOS, it only works with the "emacs-gtk" package.)
-;; (add-to-list 'default-frame-alist '(alpha-background . 80))
 
 (use-package treesit-auto
   :custom
