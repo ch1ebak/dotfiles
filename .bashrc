@@ -43,15 +43,13 @@ export HISTCONTROL=erasedups:ignoredups:ignorespace
 ## Prompt
 PS1="\[\033[31m\]\w >\[\e[m\] "
 
-## Fetch
-fastfetch
-
 
 # ALIASES
 ## Nix
 alias nsp="nix-shell -p"
 alias nurse="sudo nixos-rebuild switch --flake ~/.nixos-btw#nixos-btw"
 alias ffs="sudo nix flake update --flake ~/.nixos-btw; sudo nixos-rebuild switch --flake ~/.nixos-btw#nixos-btw"
+alias nedit="cd ~/.nixos-btw; nvim configuration.nix"
 
 ## Commands
 ### cd
@@ -66,7 +64,6 @@ alias bt="btop"
 alias cal="cal -3 -m --color=auto"
 alias cp="cp -i"
 alias df="df -hl --exclude-type=tmpfs --exclude-type=devtmpfs --exclude-type=efivarfs"
-alias em="emacs -nw"
 alias fd="fd -Hia --color always"
 alias gc="git clone"
 alias ls="ls -AGFhlv --color=always --group-directories-first"
@@ -76,8 +73,15 @@ alias rg="rg -i --unrestricted --follow --pretty"
 alias stow="stow ."
 alias stowa="stow . --adopt"
 alias xbl="brightnessctl --device=intel_backlight set "
-alias y="yazi"
 alias yt-dlp="yt-dlp -f bestvideo[height=1080][ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best"
+
+alias em="emacs -nw"
+alias n="nvim"
+alias n.="nvim ."
+alias y="yazi"
+
+# Fashfetch
+fastfetch
 
 # FZF
 eval "$(fzf --bash)"

@@ -94,8 +94,7 @@ file_panel_name_percent = 50
 ###############################################################################
 
 #-- Theme
-# Put your theme's name here!
-theme = "tokyonight"
+theme = "nord"
 
 #-- Code Previewer
 # Whether to use the builtin syntax highlighting with chroma or use bat. Values: "" for builtin chroma, "bat" for bat
@@ -171,7 +170,7 @@ enable_md5_checksum = false
 zoxide_support = true
 
 #-- File opening rules
-# Map file extensions to commands used to open them.
+# Map file extensions to commands used to open theme = "nord"
 # The file path will be appended as the last argument.
 # MUST BE IN THE VERY END OF THE FILE BECAUSE TOML CANNOT CLOSE TABLES
 # Example:

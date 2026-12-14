@@ -74,187 +74,13 @@
   (tool-bar-mode -1))
 
 ;;; Keymaps:
-(use-package evil
-  :init
-  (setq evil-want-integration t
-  			evil-want-keybinding nil
-  			evil-want-Y-yank-to-eol t
-  			evil-vsplit-window-right t
-  			evil-split-window-below t
-  			evil-shift-width 2
-  			evil-undo-system 'undo-tree)
-  :config
-  (evil-mode 1)
-  (define-key evil-motion-state-map (kbd "SPC") nil)
-  (define-key evil-motion-state-map (kbd "RET") nil)
-  (define-key evil-motion-state-map (kbd "TAB") nil)
-  ;; line movement
-  (define-key evil-normal-state-map (kbd "<remap> <evil-next-line>") 'evil-next-visual-line)
-  (define-key evil-normal-state-map (kbd "<remap> <evil-previous-line>") 'evil-previous-visual-line)
-  (define-key evil-motion-state-map (kbd "<remap> <evil-next-line>") 'evil-next-visual-line)
-  (define-key evil-motion-state-map (kbd "<remap> <evil-previous-line>") 'evil-previous-visual-line)
-  ;; other
-  (define-key evil-visual-state-map (kbd "J") 'evil-collection-unimpaired-move-text-down)
-  (define-key evil-visual-state-map (kbd "K") 'evil-collection-unimpaired-move-text-up)
-  (define-key evil-normal-state-map (kbd "gh") 'evil-beginning-of-line)
-  (define-key evil-normal-state-map (kbd "gl") 'evil-end-of-line)
-  (define-key evil-normal-state-map (kbd "gra") 'eglot-code-actions)
-  (define-key evil-normal-state-map (kbd "C-.") 'zoxide-travel)
-  ;; frames/tabs/windows/buffers
-  (define-key evil-normal-state-map (kbd "C-n") 'split-window-right)
-  (define-key evil-normal-state-map (kbd "C-h") 'evil-window-left)
-  (define-key evil-normal-state-map (kbd "C-l") 'evil-window-right)
-  (define-key evil-normal-state-map (kbd "C-t") 'tab-new)
-  (define-key evil-normal-state-map (kbd "C-k") 'tab-next)
-  (define-key evil-normal-state-map (kbd "C-j") 'tab-previous)
-  (define-key evil-normal-state-map (kbd "C-w") 'evil-window-delete)
-  (define-key evil-normal-state-map (kbd "C-o") 'my-min-max-window)
-  (define-key evil-insert-state-map (kbd "C-n") 'evil-window-vnew)
-  (define-key evil-insert-state-map (kbd "C-h") 'evil-window-left)
-  (define-key evil-insert-state-map (kbd "C-l") 'evil-window-right)
-  (define-key evil-insert-state-map (kbd "C-t") 'tab-new)
-  (define-key evil-insert-state-map (kbd "C-k") 'tab-next)
-  (define-key evil-insert-state-map (kbd "C-j") 'tab-previous)
-  (define-key evil-insert-state-map (kbd "C-w") 'evil-window-delete)
-  (define-key evil-insert-state-map (kbd "C-o") 'my-min-max-window)
-  (define-key evil-normal-state-map (kbd "C-S-J") 'evil-window-move-far-left)
-  (define-key evil-normal-state-map (kbd "C-S-K") 'evil-window-move-far-right)
-  (define-key evil-normal-state-map (kbd "C-S-H") 'previous-buffer)
-  (define-key evil-normal-state-map (kbd "C-S-L") 'next-buffer))
-
-(setq-default evil-cross-lines t)
-(setq org-return-follows-link t)
-
-(use-package evil-collection
-  :after evil
-  :ensure t
-  :config
-  (evil-collection-init))
-
-(use-package evil-commentary
-  :config
-  (evil-commentary-mode))
-
-(use-package evil-org
-  :after org
-  :hook (org-mode . (lambda () evil-org-mode))
-  :config
-  (require 'evil-org-agenda)
-  (evil-org-agenda-set-keys))
-
-(use-package evil-surround
-  :config
-  (global-evil-surround-mode 1))
-
-(use-package general
-  :config
-  (general-evil-setup)
-  
-  (general-create-definer me/leader-keys
-  	:states '(normal insert visual emacs)
-  	:keymaps 'override
-  	:prefix "SPC"
-  	:global-prefix "M-SPC")
-
-	(me/leader-keys
-		"SPC" '(execute-extended-command :wk "M-x")
-		"RET" '(counsel-bookmark :wk "Bookmarks")
-		"." '(counsel-fzf :wk "FZF")
-		">" '(dired-jump :wk "Dired")
-		"," '(counsel-ibuffer :wk "Buffers")
-		"<" '(kill-buffer :wk "Kill Buffers")
-		"?" '(counsel-rg :wk "Grep")
-		"/" '(swiper :wk "Search line")
-  
-  	"b" '(:ignore t :wk "Bookmarks")
-  	"b m" '(bookmark-set :wk "Add to bookmarks")
-  	"b s" '(bookmark-save :wk "Save bookmarks")
-
-		"e" '(:ignore t :wk "[Eglot]")
-		"e h" '(eglot :wk "[Eglot] Launch")
-		"e l" '(eglot-shutdown :wk "[Eglot] Shutdown")
-		"e w" '(eglot-code-actions :wk "[Eglot] Code Actions")
-
-  	"f" '(:ignore t :wk "Files")
-		"f p" '((lambda () (interactive) (find-file "~/.config/emacs/init.el")) :wk "Emacs Config")
-		"f P" '((lambda () (interactive) (counsel-find-file "~/.config/emacs/")) :wk "Emacs Folder")
-		"f n" '((lambda () (interactive) (counsel-find-file "~/Dokumenty/notatki/")) :wk "Notes")
-		"f N" '((lambda () (interactive) (dired "~/Dokumenty/notatki/")) :wk "Notes")
-		"f r" '(counsel-recentf :wk "Recent files")
-  
-  	"h" '(:ignore t :wk "Emacs")
-  	"h d" '(redraw-display :wk "Redraw display (some issues on wayland)")
-  	"h l" '(package-upgrade-all :wk "Update packages")
-    "h r" '((lambda () (interactive)
-                (load-file (expand-file-name "init.el" user-emacs-directory)))
-              :wk "Reload emacs config")
-  	"h R" '(restart-emacs :wk "Restart Emacs")
-
-		"m" '(:ignore t :wk "Magit")
-		"m m" '(magit-status :wk "[Magit] Status")
-		"m d" '(magit-diff :wk "[Magit] Diff")
-		"m l" '(magit-log-current :wk "[Magit] Log")
-		"m b" '(magit-blame :wk "[Magit] Blame")
-
-		"p" '(:ignore t :wk "Packages")
-		"p e" '(elfeed :wk "Elfeed")
-		"p w" '(eww :wk "EWW")
-		"t u" '(undo-tree-visualize :wk "Undo Tree")
-		"p t" '(ghostel :wk "[Terminal] Ghostel")
-		"p a" '(org-agenda :wk "Org Agenda")
-		"p x" '(org-capture :wk "Org Capture")
-
-		"s" '(:ignore t :wk "Sessions")
-		"s s" '(wg-create-workgroup :wk "Create new session from open frames")
-		"s l" '(wg-open-workgroup :wk "Load session")
-  
-  	"t" '(:ignore t :wk "Toggles")
-  	"t l" '(toggle-truncate-lines :wk "Line wrapping")
-  	"t x" '(executable-set-magic :wk "Set interpreter")
-  	"t v" '(visual-fill-column-mode :wk "Visual fill column")
-  	"t r" '(rainbow-mode :wk "Rainbow mode")
-
-		"w" '(:ignore t :wk "Writing")
-		"w c" '(org-timer-set-timer :wk "Timer")
-		"w s" '(ispell :wk "iSpell")
-		"w t" '(typopunct-mode :wk "Typopunct"))
-
-	(general-nmap
-		:keymaps 'dired-mode-map
-		"y d" 'dired-copy-dirname-as-kill
-		"y c" 'dired-copy-path-at-point
-		"a a" 'find-file
-		"a A" 'mkdir
-		"p i" 'image-dired
-		"h" 'dired-up-directory
-		"l" 'dired-open-file
-
-		:keymaps 'elfeed-search-mode-map
-		"W" 'elfeed-search-browse-url
-		"A" 'elfeed-mark-all-as-read
-		"R" 'elfeed-update
-
-		:keymaps 'markdown-mode-map
-		"m h" 'markdown-ts-toggle-hide-markup
-		"m i" 'markdown-ts-toggle-inline-images
-
-		:keymaps 'org-mode-map
-		"C-RET" 'org-meta-return
-		"C-SPC" 'org-toggle-checkbox
-		"C-k" 'tab-next
-		"C-j" 'tab-previous
-		"m" '(:ignore t :wk "Org")
-		"m a" 'org-insert-link
-		"m A" 'link-hint-copy-link-at-point
-		"m t" 'org-todo
-		"m d" 'org-deadline
-		"m s" 'org-schedule
-		"m r" 'org-refile
-		"m p" 'org-priority
-		"m n" 'org-add-note
-		"m l" 'org-cycle-list-bullet
-		"m J" 'org-metadown
-		"m K" 'org-metaup))
+(keymap-global-set "C-c p" #'(lambda () (interactive) (find-file "~/.config/emacs/init.el")))
+(keymap-global-set "C-c n" #'(lambda () (interactive) (counsel-find-file "~/Dokumenty/notatki")))
+(keymap-global-set "C-c RET" 'counsel-bookmark)
+(keymap-global-set "C-c ." 'find-file)
+(keymap-global-set "C-c >" 'dired-jump)
+(keymap-global-set "C-c ," 'counsel-ibuffer)
+(keymap-global-set "C-c ?" 'counsel-rg)
 
 (use-package which-key
 	:ensure nil
@@ -279,22 +105,9 @@
 ;;; Completion:
 (use-package ivy
 	:diminish
-	:bind (("C-s" . swiper)
+	:bind (("C-c l" . swiper)
 				 :map ivy-minibuffer-map
-				 ("y" . self-insert-command)
-				 ("TAB" . ivy-alt-done)
-				 ("C-l" . ivy-alt-done)
-				 ("C-j" . ivy-next-line)
-				 ("C-k" . ivy-previous-line)
-				 :map ivy-switch-buffer-map
-				 ("C-k" . ivy-previous-line)
-				 ("C-j" . ivy-next-line)
-				 ("C-l" . ivy-done)
-				 ("C-d" . ivy-switch-buffer-kill)
-				 :map ivy-reverse-i-search-map
-				 ("C-k" . ivy-previous-line)
-				 ("C-j" . ivy-next-line)
-				 ("C-d" . ivy-reverse-i-search-kill))
+				 ("TAB" . ivy-alt-done))
 	:custom
 	(setq ivy-use-virtual-buffers t)
 	(setq ivy-count-format "(%d/%d) ")
@@ -350,18 +163,15 @@
 	:config
 	(nerd-icons-completion-mode))
 
+
 ;;; Theme:
-(add-to-list 'custom-theme-load-path "~/.config/emacs/lisp/everforest-theme/")
-
-(use-package catppuccin-theme)
-
 (use-package doom-themes
 	:config
 	(setq doom-themes-enable-bold t
 				doom-themes-enable-italic t)
 	(doom-themes-org-config))
 
-(load-theme 'doom-tokyo-night :no-confirm)
+(load-theme 'doom-spacegrey :no-confirm)
 
 ;; Transparency (On NixOS, it only works with the "emacs-gtk" package.)
 (add-to-list 'default-frame-alist '(alpha-background . 80))
@@ -411,24 +221,6 @@
 																("pdf" . "zen-browser"))))
 
 (use-package image-dired)
-
-(use-package doom-modeline
-	:init (doom-modeline-mode 1)
-	:config
-	(setq doom-modeline-height 25
-				doom-modeline-bar-width 5
-				doom-modeline-major-mode-icon nil
-				doom-modeline-window-width-limit 85
-				doom-modeline-spc-face-overrides nil
-				doom-modeline-buffer-file-name-style 'truncate-all
-				doom-modeline-buffer-state-icon nil
-				doom-modeline-buffer-modification-icon nil
-				doom-modeline-highlight-modified-buffer-name t
-				doom-modeline-minor-modes nil
-				doom-modeline-enable-word-count t
-				doom-modeline-buffer-encoding nil
-				doom-modeline-modal-modern-icon nil
-				doom-modeline-continuous-word-count-modes '(markdown-mode gfm-mode org-mode)))
 
 (use-package eglot
 	:ensure nil
@@ -537,11 +329,24 @@
 	(ispell-hunspell-add-multi-dic "pl_PL,en_US"))
 
 (use-package ghostel
-	:ensure t)
+  :hook (after-init . ghostel-status-indicator-mode)
+  :bind (("C-x m" . ghostel)
+         :map ghostel-semi-char-mode-map
+         ("C-s"  . consult-line)
+         ("C-k"  . my/ghostel-send-C-k-and-kill)
+         ;; I'm used to go up/down the shell history with M-n/p from eshell
+         ;; Simulate this behavior in ghostel by sending C-p and C-n
+         ("M-p" . (lambda () (interactive) (ghostel-send-key "p" "ctrl")))
+         ("M-n" . (lambda () (interactive) (ghostel-send-key "n" "ctrl"))))
+  :config
+  (defun my/ghostel-send-C-k-and-kill ()
+    "Send `C-k' to ghostel.
+Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
+    (interactive)
+    (kill-ring-save (point) (line-end-position))
+    (ghostel-send-key "k" "ctrl"))
 
-(use-package evil-ghostel
-	:after (ghostel evil)
-	:hook (ghostel-mode . evil-ghostel-mode))
+  (add-to-list 'ghostel-eval-cmds '("magit-status-setup-buffer" magit-status-setup-buffer)))
 
 (use-package hl-todo
 	:hook ((org-mode . hl-todo-mode)
@@ -551,11 +356,11 @@
 	:config
 	(setq hl-todo-highlight-punctuation ":"
 				hl-todo-keyword-faces
-				'(("TODO" . (:foreground "#1a1b26" :background "#f7768e" :weight bold))
-					("WAIT" . (:foreground "#1a1b26" :background "#e0af68" :weight bold))
-					("FIXME" . (:foreground "#1a1b26" :background "#7aa2f7" :weight bold))
-					("CANCELED" . (:foreground "#1a1b26" :background "#bb9af7" :weight bold))
-					("DONE" . (:foreground "#1a1b26" :background "#9ece6a" :weight bold)))))
+				'(("TODO" . (:foreground "#20242d" :background "#b04b57" :weight bold))
+					("WAIT" . (:foreground "#20242d" :background "#e5c179" :weight bold))
+					("FIXME" . (:foreground "#20242d" :background "#7d8fa4" :weight bold))
+					("CANCELED" . (:foreground "#20242d" :background "#a47996" :weight bold))
+					("DONE" . (:foreground "#20242d" :background "#87b379" :weight bold)))))
 
 (use-package indent-guide
 	:hook
@@ -574,20 +379,32 @@
 
 (use-package magit)
 
-(use-package markdown-ts-mode
-	:ensure nil
-  :mode ("\\.md\\'" . markdown-ts-mode)
-  :defer 't
-  :config
-  (add-to-list 'treesit-language-source-alist '(markdown "https://github.com/tree-sitter-grammars/tree-sitter-markdown" "split_parser" "tree-sitter-markdown/src"))
-  (add-to-list 'treesit-language-source-alist '(markdown-inline "https://github.com/tree-sitter-grammars/tree-sitter-markdown" "split_parser" "tree-sitter-markdown-inline/src")))
-
-(use-package markdown-ts-appear
-  :ensure t
-  :hook (markdown-ts-mode . markdown-ts-appear-mode))
+(use-package markdown-mode
+	:commands gfm-mode markdown-mode
+	:mode
+	("README\\.md\\'" . gfm-mode)
+	("\\.md\\'" . markdown-mode)
+	("\\.markdown\\'" . markdown-mode)
+	:init
+	(setq markdown-unordered-list-item-prefix "  -"
+				markdown-hide-urls t
+				markdown-hide-markup t
+				markdown-list-indent-width 2
+				markdown-display-remote-images t
+				markdown-enable-highlighting-syntax t
+				markdown-max-image-size '( 600 . 600)
+				markdown-command (concat "pandoc" " --from=markdown --to=html")))
 
 (use-package markdown-indent-mode
   :hook ((markdown-mode markdown-ts-mode) . markdown-indent-mode))
+
+(setq-default mode-line-format
+              '("  "
+                "file: %f"
+                "    "
+                "status: "
+                mode-line-modified
+                "  "))
 
 (defvar my-min-max-window nil)
 (defun my-min-max-window()
@@ -625,8 +442,9 @@
 													(plain-list-item . nil)))
 	(setq org-agenda-start-with-log-mode t)
 	(setq org-agenda-files
-		'("~/Dokumenty/notatki/agenda-taski.org"
-			"~/Dokumenty/notatki/agenda-daty.org"))
+				'("~/Dokumenty/notatki/agenda/agenda-taski.org"
+					"~/Dokumenty/notatki/agenda/agenda-powtarzalne.org"
+			"~/Dokumenty/notatki/agenda/agenda-daty.org"))
 	(setq org-agenda-span 10
 			org-agenda-start-on-weekday nil
 			org-agenda-start-day "-2d")
@@ -644,7 +462,7 @@
 															" ┄┄┄┄┄ " "┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄"))
 	(add-hook 'org-mode-hook 'org-indent-mode)
 	(setq org-capture-templates
-			'(("t" "Todo" entry (file+headline "~/Dokumenty/notatki/agenda-taski.org" "ZADANIA")
+			'(("t" "Todo" entry (file+headline "~/Dokumenty/notatki/agenda/agenda-taski.org" "ZADANIA")
 					"* TODO %?\n  %i\n ")))
 	(setq org-refile-targets
 	'(("agenda-archiwum.org" :maxlevel . 1)))
@@ -804,6 +622,8 @@
 	(workgroups-mode 1))
 
 (use-package zoxide)
+
+(use-package emureader)
 
 (setq gc-cons-threshold (* 2 1000 1000))
 
