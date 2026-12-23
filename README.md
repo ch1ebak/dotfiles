@@ -3,14 +3,13 @@
 
 
 # PACKAGES
-| Type            | Package |
-| --------------- | ------- |
-| Window Managers | Mango   |
-| Terminal        | Ghostty |
-| Editor          | Emacs   |
-| Shell           | Bash    |
-| Notifications   | Dunst   |
-| Launcher        | Rofi    |
+| Type            | Package  |
+| --------------- | -------- |
+| Window Managers | Mango    |
+| Bar             | Noctalia |
+| Terminal        | Ghostty  |
+| Editor          | Neovim   |
+| Shell           | zsh      |
 
 
 # THEMES
