@@ -1,0 +1,58 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 10,
+  "modules-left": ["ext/workspaces"],
+  "modules-center": [],
+  "modules-right": ["cpu", "memory", "battery", "clock", "tray"],
+  "tray": {
+    "icon-size": 14,
+    "spacing": 10
+  },
+  "ext/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+      "1": "chat",
+      "2": "net",
+      "3": "notes",
+      "4": "term",
+      "5": "files",
+      "6": "apps",
+      "7": "games",
+      "8": "music",
+      "9": "video",
+    },
+    "ignore-hidden": true,
+    "on-click": "activate",
+    "on-click-right": "deactivate",
+    "sort-by-id": true
+  },
+  "clock": {
+    "format": "date: {:%a %d.%m.%y - %H:%M}"
+  },
+  "cpu": {
+    "format": "cpu: {usage}%",
+    "tooltip": false
+  },
+  "memory": {
+    "format": "ram: {percentage}%"
+  },
+  "battery": {
+    "interval": 60,
+    "states": {
+      "full": 90,
+      "warning": 20,
+      "critical": 10
+    },
+    "events": {
+      "on-discharging-warning": "notify-send -u normal 'Low Battery'",
+      "on-discharging-critical": "notify-send -u critical 'Very Low Battery'",
+      "on-charging-100": "notify-send -u normal 'Battery Full!'",
+      "on-discharging": "notify-send -u normal 'Power Switch' Discharging",
+      "on-charging": "notify-send -u normal 'Power Switch' Charging"
+    },
+    "format": "bat: {capacity}%",
+    "max-length": 25
+  }
+}
+
