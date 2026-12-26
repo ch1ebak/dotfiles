@@ -13,11 +13,7 @@
 
 
 # THEMES
-[Screenshots](https://github.com/ch1ebak/dotfiles/tree/main/screenshots)
 - Modus Vivendi
 - One Dark
 - Spacegray
 - Tokyo Night
-
-> [!TIP]
-> Themes can be changed automatically using my [Rofi Utilities](https://github.com/ch1ebak/scripts/blob/main/rofi-utilities) (Super + U on Qtile, Mango, and Hyprland.)

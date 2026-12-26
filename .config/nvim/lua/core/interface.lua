@@ -6,7 +6,7 @@ local api = vim.api
 
 -- Color Scheme
 o.background = "dark"
-cmd("colorscheme onedark")
+cmd("colorscheme tokyonight")
 
 -- Transparency
 api.nvim_set_hl(0, "Normal", { bg = "none" })
@@ -15,14 +15,14 @@ api.nvim_set_hl(0, "EndOfBuffer", { bg = "none" })
 
 -- Tabline
 -- Based on https://www.rahuljuliato.com/posts/nvim-tabline
-api.nvim_set_hl(0, "TabLine", { bg = "NONE", fg = "#4b5263" })
+api.nvim_set_hl(0, "TabLine", { bg = "NONE", fg = "#24283b" })
 api.nvim_set_hl(0, "TabLineFill", { bg = "NONE" })
-api.nvim_set_hl(0, "TabLinePillActiveLeft", { fg = "#61afef", bg = "#282c34" })
-api.nvim_set_hl(0, "TabLinePillActiveText", { fg = "#282c34", bg = "#61afef" })
-api.nvim_set_hl(0, "TabLinePillActiveRight", { fg = "#61afef", bg = "#282c34" })
-api.nvim_set_hl(0, "TabLinePillInactiveLeft", { fg = "#5c6370", bg = "#282c34" })
-api.nvim_set_hl(0, "TabLinePillInactiveText", { fg = "#282c34", bg = "#5c6370" })
-api.nvim_set_hl(0, "TabLinePillInactiveRight", { fg = "#5c6370", bg = "#282c34" })
+api.nvim_set_hl(0, "TabLinePillActiveLeft", { fg = "#7aa2f7", bg = "#1a1b26" })
+api.nvim_set_hl(0, "TabLinePillActiveText", { fg = "#1a1b26", bg = "#7aa2f7" })
+api.nvim_set_hl(0, "TabLinePillActiveRight", { fg = "#7aa2f7", bg = "#1a1b26" })
+api.nvim_set_hl(0, "TabLinePillInactiveLeft", { fg = "#414868", bg = "#1a1b26" })
+api.nvim_set_hl(0, "TabLinePillInactiveText", { fg = "#1a1b26", bg = "#414868" })
+api.nvim_set_hl(0, "TabLinePillInactiveRight", { fg = "#414868", bg = "#1a1b26" })
 
 function _G.PillTabline()
 	local s = ""
@@ -44,14 +44,14 @@ opt.showtabline = 2 -- Always show tabline (0=never, 1=when multiple tabs, 2=alw
 
 -- Statusline
 -- Customized, based on https://nuxsh.is-a.dev/blog/custom-nvim-statusline.html
-cmd("highlight StatusBG guibg=#282c34 guifg=#abb2bf")
-cmd("highlight StatusLineExtra guifg=#282c34 guibg=#61afef")
-cmd("highlight StatusLineAccent guifg=#282c34 guibg=#61afef")
-cmd("highlight StatuslineInsertAccent guifg=#282c34 guibg=#98c379")
-cmd("highlight StatuslineVisualAccent guifg=#282c34 guibg=#ebd09c")
-cmd("highlight StatuslineCmdLineAccent guifg=#282c34 guibg=#e86671")
-cmd("highlight StatuslineReplaceAccent guifg=#282c34 guibg=#c678dd")
-cmd("highlight StatuslineTerminalAccent guifg=#282c34 guibg=#56b6c2")
+api.nvim_set_hl(0, "StatusBG", { bg = "#1a1b26", fg = "#a9b1d6" })
+api.nvim_set_hl(0, "StatusLineExtra", { bg = "#7aa2f7", fg = "#1a1b26" })
+api.nvim_set_hl(0, "StatusLineAccent", { bg = "#7aa2f7", fg = "#1a1b26" })
+api.nvim_set_hl(0, "StatuslineInsertAccent", { bg = "#9ece6a", fg = "#1a1b26" })
+api.nvim_set_hl(0, "StatuslineVisualAccent", { bg = "#e0af68", fg = "#1a1b26" })
+api.nvim_set_hl(0, "StatuslineCmdLineAccent", { bg = "#f7768e", fg = "#1a1b26" })
+api.nvim_set_hl(0, "StatuslineReplaceAccent", { bg = "#bb9af7", fg = "#1a1b26" })
+api.nvim_set_hl(0, "StatuslineTerminalAccent", { bg = "#7dcfff", fg = "#1a1b26" })
 
 local modes = {
 	["n"] = "NORMAL",
@@ -123,7 +123,7 @@ local function filetype()
 	local map = {
 		conf = "  CONF",
 		css = "  CSS",
-		ghostty = "  GHOSTTY",
+		fzf = " 󱁴 FZF",
 		help = " 󰋗 HELP",
 		javascript = " 󰌞 JAVASCRIPT",
 		javascriptreact = " 󰌞 JAVASCRIPT (react)",
@@ -131,7 +131,6 @@ local function filetype()
 		jsonc = " 󰘦 JSONC",
 		lisp = "  LISP",
 		lua = " 󰢱 LUA",
-		fzf = " 󱁴 FZF",
 		markdown = "  MARKDOWN",
 		netrw = "  NETRW",
 		nix = " 󱄅 NIX",
@@ -141,7 +140,9 @@ local function filetype()
 		python = " 󰌠 PYTHON",
 		rust = " 󱘗 RUST",
 		sh = "  SH",
+		term = "  TERM",
 		text = " 󰀬 TEXT",
+		toggleterm = "  TERM",
 		toml = "  TOML",
 		typescript = " 󰛦 TYPESCRIPT",
 		typescriptreact = " 󰛦 TYPESCRIPT (react)",

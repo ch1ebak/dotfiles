@@ -2,7 +2,7 @@ font-family = JetBrainsMono NF
 font-size = 10.5
 font-synthetic-style = true
 
-theme = One Half Dark
+theme = TokyoNight
 
 background-opacity = 0.8
 background-blur = true

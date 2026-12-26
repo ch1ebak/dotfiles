@@ -3,7 +3,7 @@
     "mPrimary": "#7aa2f7",
     "mOnPrimary": "#1a1b26",
     "mSecondary": "#a9b1d6",
-    "mOnSecondary": "#1a1b26",
+    "mOnSecondary": "#24283b",
     "mTertiary": "#a9b1d6",
     "mOnTertiary": "#1a1b26",
     "mError": "#f7768e",
@@ -34,7 +34,7 @@
         "white": "#a9b1d6"
       },
       "bright": {
-        "black": "#363942",
+        "black": "#1a1b26",
         "red": "#f7768e",
         "green": "#9ece6a",
         "yellow": "#e0af68",
